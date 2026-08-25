@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume → Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="upload-page">
+
+    <div class="bg-grid"></div>
+
+    <div class="bg-orb orb-one"></div>
+
+    <div class="bg-orb orb-two"></div>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <div class="logo">
+
+                <span class="logo-dot"></span>
+
+                ResumeForge
+
+            </div>
+
+            <div class="upload-nav-text">
+
+                AI Portfolio Generator
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main class="upload-main">
+
+        <div class="upload-content">
+
+
+            <div class="upload-badge">
+
+                <span></span>
+
+                TURN YOUR RESUME INTO A WEBSITE
+
+            </div>
+
+
+            <h1>
+                Turn Your Resume
+                <br>
+                    <span>Into Your Story.</span>
+            </h1>
+
+
+            <p class="upload-description">
+
+                Upload your existing resume and transform it into
+                a clean, modern and professional portfolio website
+                automatically.
+
+            </p>
+
+
+            <!-- UPLOAD CARD -->
+
+            <div class="upload-card">
+
+
+                <div class="upload-icon">
+
+                    ↑
+
+                </div>
+
+
+                <h2>
+
+                    Upload your resume
+
+                </h2>
+
+
+                <p>
+
+                    PDF or DOCX · Text-based resumes work best
+
+                </p>
+
+
+                <form action="/upload"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+
+                    <label for="resume"
+                           class="file-button">
+
+                        Choose Resume
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.docx"
+                        required
+                    >
+
+
+                    <div id="file-name"
+                         class="selected-file">
+
+                        No file selected
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="generate-button">
+
+                        Generate My Portfolio
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+
+                <div class="upload-security">
+
+                    <span>✓</span>
+
+                    Your resume is processed securely
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURES -->
+
+            <div class="upload-features">
+
+
+                <div>
+
+                    <span>01</span>
+
+                    <strong>Upload</strong>
+
+                    <p>
+                        Add your resume
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>02</span>
+
+                    <strong>Extract</strong>
+
+                    <p>
+                        Information is parsed
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>03</span>
+
+                    <strong>Generate</strong>
+
+                    <p>
+                        Get your portfolio
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const fileInput =
+            document.getElementById("resume");
+
+        const fileName =
+            document.getElementById("file-name");
+
+
+        fileInput.addEventListener(
+            "change",
+            function () {
+
+                if (this.files.length > 0) {
+
+                    fileName.textContent =
+                        "✓ " + this.files[0].name;
+
+                    fileName.classList.add(
+                        "file-selected"
+                    );
+
+                } else {
+
+                    fileName.textContent =
+                        "No file selected";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
